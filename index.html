@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬바이브아이티(IT) · Fromvibe IT — 모바일 앱 및 소프트웨어 개발</title>
+<meta name="description" content="프롬바이브아이티(IT) / Fromvibe IT는 울산광역시 북구에 소재한 소프트웨어 개발 사업자입니다. 응용 소프트웨어 개발 및 공급업, 모바일 애플리케이션 기획·개발·운영. 사업자등록번호 517-23-02219, D-U-N-S 697354882.">
+<meta name="keywords" content="프롬바이브아이티, Fromvibe IT, Yongdeok Kwon, 권용덕, 517-23-02219, 697354882, 모바일 앱 개발, 응용 소프트웨어 개발, 울산 소프트웨어">
+<meta name="author" content="Fromvibe IT">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://haleyboy-del.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fromvibe IT">
+<meta property="og:title" content="프롬바이브아이티(IT) · Fromvibe IT">
+<meta property="og:description" content="모바일 앱과 응용 소프트웨어를 기획·개발·운영하는 소프트웨어 사업자입니다. 울산광역시 북구.">
+<meta property="og:url" content="https://haleyboy-del.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root{
+    --navy:#0f172a;
+    --navy-2:#16233c;
+    --ink:#1b2436;
+    --body:#46536b;
+    --muted:#6b7891;
+    --line:#e3e8f0;
+    --bg:#ffffff;
+    --bg-soft:#f6f8fc;
+    --brand:#2f5bff;
+    --brand-dark:#1f43d6;
+    --brand-soft:#eaf0ff;
+    --accent:#0f9b8e;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(16,24,40,.07);
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.72;letter-spacing:-.01em;word-break:keep-all;
+  }
+  h1,h2,h3,h4{color:var(--ink);line-height:1.3;letter-spacing:-.025em;margin:0}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;z-index:50;background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow)}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800;letter-spacing:-.03em;font-size:17px}
+  .brand:hover{text-decoration:none}
+  .mark{
+    width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),#6d8bff 55%,var(--accent));
+    box-shadow:0 4px 12px rgba(47,91,255,.28);position:relative;
+  }
+  .mark::after{content:"";position:absolute;inset:9px 9px auto 9px;height:4px;border-radius:2px;background:rgba(255,255,255,.95)}
+  .mark::before{content:"";position:absolute;inset:auto 9px 9px 9px;height:4px;border-radius:2px;background:rgba(255,255,255,.6)}
+  .nav nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .nav nav a{
+    color:var(--body);font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:9px;
+  }
+  .nav nav a:hover{background:var(--bg-soft);color:var(--ink);text-decoration:none}
+  .nav .cta{
+    background:var(--navy);color:#fff;padding:9px 16px;
+  }
+  .nav .cta:hover{background:var(--navy-2);color:#fff}
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(47,91,255,.32), transparent 60%),
+      radial-gradient(700px 380px at 92% 0%, rgba(15,155,142,.22), transparent 60%),
+      linear-gradient(180deg,var(--navy),#101b31 65%,#0d1526);
+    color:#c9d4e8;padding:84px 0 88px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 30%,#000,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 78%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:#9fb2d6;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);
+    padding:7px 14px;border-radius:999px;margin-bottom:26px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#39d3a8;box-shadow:0 0 0 4px rgba(57,211,168,.16)}
+  .hero h1{
+    color:#fff;font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.04em;margin:0 0 8px;
+  }
+  .hero .ko-name{font-size:clamp(15px,2.2vw,18px);color:#8fa4c8;font-weight:600;letter-spacing:.02em;margin:0 0 22px}
+  .hero p.lead{font-size:clamp(16px,2.2vw,19px);color:#c9d4e8;max-width:640px;margin:0 0 34px}
+  .hero p.lead strong{color:#fff;font-weight:700}
+  .buttons{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;
+    padding:14px 22px;border-radius:12px;border:1px solid transparent;transition:transform .15s ease,background .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(47,91,255,.34)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{border-color:rgba(255,255,255,.28);color:#eaf0ff;background:rgba(255,255,255,.06)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .hero-facts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+    margin-top:56px;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;
+    background:rgba(255,255,255,.14);
+  }
+  .hero-facts div{background:rgba(13,21,38,.72);padding:18px 20px}
+  .hero-facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8fa4c8;font-weight:700;margin:0 0 4px}
+  .hero-facts dd{margin:0;color:#fff;font-weight:700;font-size:15.5px}
+
+  /* sections */
+  section{padding:78px 0}
+  section.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:720px;margin:0 0 42px}
+  .sec-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0 0 12px}
+  .sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin:0 0 14px}
+  .sec-head p{margin:0;font-size:17px;color:var(--body)}
+  .grid{display:grid;gap:20px}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;
+    box-shadow:var(--shadow);
+  }
+  .card h3{font-size:19px;font-weight:800;margin:0 0 6px}
+  .card .en{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .card p{margin:0;font-size:15.5px;color:var(--body)}
+  .icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:var(--brand-soft);color:var(--brand-dark);
+  }
+  .icon svg{width:22px;height:22px;display:block}
+
+  /* company table */
+  .info{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  }
+  .info table{width:100%;border-collapse:collapse}
+  .info th,.info td{padding:17px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15.5px}
+  .info th{
+    width:36%;background:#fbfcfe;color:var(--ink);font-weight:700;white-space:nowrap;
+  }
+  .info th small{display:block;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  .info td{color:var(--ink);font-weight:600}
+  .info td .sub{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:3px}
+  .info tr:last-child th,.info tr:last-child td{border-bottom:0}
+  .mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .chip b{color:var(--brand-dark);font-weight:800}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px}
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .contact-card .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .contact-card .v{margin:0;font-size:16.5px;font-weight:700;color:var(--ink);word-break:break-word}
+  .contact-card .v a{color:var(--brand-dark)}
+  .contact-card p.note{margin:8px 0 0;font-size:14px;color:var(--muted);font-weight:500}
+
+  /* english block */
+  .en-block{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .en-block h3{margin:0 0 14px;font-size:18px;letter-spacing:.02em}
+  .en-block p{margin:0 0 12px;font-size:15.5px}
+  .en-block dl{display:grid;grid-template-columns:220px 1fr;gap:10px 18px;margin:20px 0 0;font-size:14.5px}
+  .en-block dt{color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}
+  .en-block dd{margin:0;color:var(--ink);font-weight:600}
+
+  /* footer */
+  footer.site{background:var(--navy);color:#9fb2d6;padding:56px 0 40px;font-size:14.5px}
+  footer .row{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  footer .brand{color:#fff}
+  footer .brand .mark{box-shadow:none}
+  fouter .cols,footer .cols{display:flex;flex-wrap:wrap;gap:36px}
+  footer h4{color:#fff;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+  footer a{color:#c9d4e8}
+  footer a:hover{color:#fff}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .foot-bottom{
+    margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13px;color:#8698b8;
+  }
+  .foot-bottom span{display:inline-block}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .nav{height:auto;padding:12px 0;flex-wrap:wrap}
+    .nav nav{gap:2px}
+    .nav nav a{padding:7px 9px;font-size:13.5px}
+    .nav .cta{padding:8px 13px}
+    section{padding:58px 0}
+    .hero{padding:60px 0 66px}
+    .info th{width:auto;display:block;border-bottom:0;padding-bottom:4px;background:transparent}
+    .info td{display:block;padding-top:2px}
+    .info tr{display:block;border-bottom:1px solid var(--line);padding:14px 20px}
+    .info tr:last-child{border-bottom:0}
+    .en-block dl{grid-template-columns:1fr;gap:2px 0}
+    .en-block dd{margin-bottom:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn:hover{transform:none}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Fromvibe IT",
+  "alternateName": ["프롬바이브아이티(IT)", "프롬바이브아이티"],
+  "legalName": "프롬바이브아이티(IT)",
+  "url": "https://haleyboy-del.github.io/",
+  "email": "haleyboy@hanmail.net",
+  "telephone": "+82-10-6305-5440",
+  "founder": {"@type": "Person", "name": "Yongdeok Kwon", "alternateName": "권용덕"},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "17 Dubugok 4-gil",
+    "addressLocality": "Buk-gu, Ulsan",
+    "postalCode": "44244",
+    "addressCountry": "KR"
+  },
+  "identifier": [
+    {"@type": "PropertyValue", "name": "Business Registration Number", "value": "517-23-02219"},
+    {"@type": "PropertyValue", "name": "DUNS Number", "value": "697354882"}
+  ],
+  "description": "Fromvibe IT is a sole-proprietorship software business based in Ulsan, Republic of Korea, developing and operating mobile applications and application software."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="프롬바이브아이티 홈">
+      <span class="mark" aria-hidden="true"></span>
+      <span>프롬바이브아이티&nbsp;<span style="color:var(--muted);font-weight:700">Fromvibe IT</span></span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">회사 소개</a>
+      <a href="#services">사업 분야</a>
+      <a href="#company">사업자 정보</a>
+      <a href="#english">English</a>
+      <a class="cta" href="#contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Software Studio · Ulsan, Korea</span>
+      <h1>Fromvibe IT</h1>
+      <p class="ko-name">프롬바이브아이티(IT)</p>
+      <p class="lead">
+        아이디어를 <strong>실제로 쓰이는 소프트웨어</strong>로 만듭니다.<br>
+        모바일 앱과 응용 소프트웨어를 기획하고, 개발하고, 직접 운영합니다.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#company">사업자 정보 보기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:haleyboy@hanmail.net">이메일 문의</a>
+      </div>
+
+      <dl class="hero-facts">
+        <div>
+          <dt>상호 / Company</dt>
+          <dd>프롬바이브아이티(IT)</dd>
+        </div>
+        <div>
+          <dt>대표자 / Representative</dt>
+          <dd>권용덕 · Yongdeok Kwon</dd>
+        </div>
+        <div>
+          <dt>사업자등록번호</dt>
+          <dd class="mono">517-23-02219</dd>
+        </div>
+        <div>
+          <dt>D-U-N-S® Number</dt>
+          <dd class="mono">697354882</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">About us</p>
+        <h2>작게 시작해, 오래 운영되는 소프트웨어</h2>
+        <p>
+          프롬바이브아이티(IT)는 울산광역시 북구에 소재한 소프트웨어 개발 사업자입니다.
+          응용 소프트웨어 개발 및 공급업을 주된 사업으로 하며, 모바일 애플리케이션의 기획·개발·배포와
+          출시 이후의 운영·유지보수를 함께 담당합니다.
+        </p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+          </div>
+          <h3>직접 만들고 직접 운영</h3>
+          <span class="en">Build &amp; Operate</span>
+          <p>기획부터 스토어 배포, 운영까지 한 흐름으로 책임집니다. 만들어 두고 끝나는 소프트웨어가 아니라, 계속 쓰이는 소프트웨어를 지향합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z"/></svg>
+          </div>
+          <h3>가볍고 유지하기 쉬운 구조</h3>
+          <span class="en">Lightweight by Design</span>
+          <p>서버 비용과 관리 부담을 줄이는 구조를 우선합니다. 작은 조직이 오래 감당할 수 있는 기술 선택을 합니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 6v6c0 4.6 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.6 7.5-9.2V6L12 2.8Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg>
+          </div>
+          <h3>필요한 정보만 수집</h3>
+          <span class="en">Data Minimisation</span>
+          <p>서비스 제공에 필요한 최소한의 정보만 다룹니다. 개인정보 처리 기준은 <a href="privacy.html">개인정보처리방침</a>에 공개합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">What we do</p>
+        <h2>사업 분야</h2>
+        <p>정보통신업 · 응용 소프트웨어 개발 및 공급업</p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>모바일 앱 개발</h3>
+          <span class="en">Mobile App Development</span>
+          <p>Android 애플리케이션의 기획, 화면 설계, 개발, 스토어 등록과 배포까지 수행합니다.</p>
+        </div>
+        <div class="card">
+          <h3>응용 소프트웨어 개발</h3>
+          <span class="en">Application Software</span>
+          <p>업무·생활에 쓰이는 응용 소프트웨어를 개발하고 공급합니다. 데이터 처리와 자동화를 포함합니다.</p>
+        </div>
+        <div class="card">
+          <h3>운영과 유지보수</h3>
+          <span class="en">Operation &amp; Support</span>
+          <p>배포 이후의 오류 수정, 기능 개선, 버전 업데이트와 기술 지원을 제공합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Company information</p>
+        <h2>사업자 정보</h2>
+        <p>사업자등록증과 D&amp;B(D-U-N-S) 등록 내용과 동일한 정보입니다. (The details below match our business registration and D&amp;B record.)</p>
+      </div>
+
+      <div class="info">
+        <table>
+          <caption class="skip">사업자 정보</caption>
+          <tbody>
+            <tr>
+              <th scope="row">상호<small>Company / Brand</small></th>
+              <td>프롬바이브아이티(IT) <span class="sub">Fromvibe IT</span></td>
+            </tr>
+            <tr>
+              <th scope="row">대표자<small>Representative</small></th>
+              <td>권용덕 <span class="sub">Yongdeok Kwon</span></td>
+            </tr>
+            <tr>
+              <th scope="row">사업자등록번호<small>Business Registration No.</small></th>
+              <td class="mono">517-23-02219</td>
+            </tr>
+            <tr>
+              <th scope="row">D-U-N-S® Number<small>Dun &amp; Bradstreet</small></th>
+              <td class="mono">697354882</td>
+            </tr>
+            <tr>
+              <th scope="row">업종<small>Business Type</small></th>
+              <td>응용 소프트웨어 개발 및 공급업
+                <span class="sub">Software &amp; Mobile Application Development · 정보통신업</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">사업자 형태 · 개업일<small>Entity Type / Established</small></th>
+              <td>개인사업자 (Sole Proprietorship) <span class="sub">2026년 9월 28일 개업 / Established Sep 28, 2026</span></td>
+            </tr>
+            <tr>
+              <th scope="row">사업장 주소<small>Business Address</small></th>
+              <td>울산광역시 북구 두부곡4길 17
+                <span class="sub">17 Dubugok 4-gil, Buk-gu, Ulsan 44244, Republic of Korea</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">이메일<small>Email</small></th>
+              <td><a href="mailto:haleyboy@hanmail.net">haleyboy@hanmail.net</a></td>
+            </tr>
+            <tr>
+              <th scope="row">전화<small>Phone</small></th>
+              <td class="mono"><a href="tel:+821063055440">+82 10-6305-5440</a> <span class="sub">국내 010-6305-5440</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chips">
+        <span class="chip">사업자등록번호 <b>517-23-02219</b></span>
+        <span class="chip">D-U-N-S® <b>697354882</b></span>
+        <span class="chip">울산광역시 북구 두부곡4길 17</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="english" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">For reviewers &amp; partners</p>
+        <h2>Company Overview</h2>
+        <p>English summary of the company record, for store review, verification and partner enquiries.</p>
+      </div>
+      <div class="en-block">
+        <h3>Fromvibe IT</h3>
+        <p>
+          Fromvibe IT (Korean: 프롬바이브아이티(IT)) is a sole-proprietorship software business based in Ulsan,
+          Republic of Korea. It develops and supplies application software and mobile applications, and operates
+          the apps it publishes: planning, development, release and ongoing maintenance.
+        </p>
+        <p>
+          The company is registered in Korea under business registration number 517-23-02219 and holds
+          D-U-N-S® number 697354882. All company details published on this site match the business
+          registration certificate and the D&amp;B record.
+        </p>
+        <dl>
+          <dt>Legal name</dt><dd>프롬바이브아이티(IT) / Fromvibe IT</dd>
+          <dt>Representative</dt><dd>권용덕 (Yongdeok Kwon)</dd>
+          <dt>Business Reg. No.</dt><dd>517-23-02219</dd>
+          <dt>D-U-N-S® Number</dt><dd>697354882</dd>
+          <dt>Business type</dt><dd>Software &amp; Mobile Application Development</dd>
+          <dt>Entity / Established</dt><dd>Sole proprietorship / 2026-09-28</dd>
+          <dt>Address</dt><dd>17 Dubugok 4-gil, Buk-gu, Ulsan 44244, Republic of Korea</dd>
+          <dt>Email</dt><dd><a href="mailto:haleyboy@hanmail.net">haleyboy@hanmail.net</a></dd>
+          <dt>Phone</dt><dd>+82 10-6305-5440</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">Contact</p>
+        <h2>문의</h2>
+        <p>개발 의뢰, 제휴, 앱 운영 관련 문의를 받습니다.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p class="k">Email</p>
+          <p class="v"><a href="mailto:haleyboy@hanmail.net">haleyboy@hanmail.net</a></p>
+          <p class="note">가장 빠른 문의 방법입니다.</p>
+        </div>
+        <div class="contact-card">
+          <p class="k">Phone</p>
+          <p class="v"><a href="tel:+821063055440">+82 10-6305-5440</a></p>
+          <p class="note">통화가 어려우면 문자를 남겨 주세요.</p>
+        </div>
+        <div class="contact-card">
+          <p class="k">Address</p>
+          <p class="v">울산광역시 북구 두부곡4길 17</p>
+          <p class="note">17 Dubugok 4-gil, Buk-gu, Ulsan 44244, Korea</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div style="max-width:380px">
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true"></span>
+          <span>프롬바이브아이티 <span style="color:#8fa4c8">Fromvibe IT</span></span>
+        </a>
+        <p style="margin:14px 0 0">모바일 앱과 응용 소프트웨어를 기획·개발·운영합니다.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#about">회사 소개</a></li>
+            <li><a href="#services">사업 분야</a></li>
+            <li><a href="#company">사업자 정보</a></li>
+            <li><a href="#english">English</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>고객 지원</h4>
+          <ul>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="privacy.html#english">Privacy Policy (EN)</a></li>
+            <li><a href="mailto:haleyboy@hanmail.net">이메일 문의</a></li>
+            <li><a href="tel:+821063055440">전화 문의</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fromvibe IT. All rights reserved.</span>
+      <span>대표 권용덕 · 사업자등록번호 517-23-02219 · D-U-N-S 697354882</span>
+      <span>울산광역시 북구 두부곡4길 17 · haleyboy@hanmail.net · +82 10-6305-5440</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
