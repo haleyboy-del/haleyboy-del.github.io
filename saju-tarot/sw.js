@@ -1,5 +1,5 @@
 /* 명운 · 사주×타로 — offline shell service worker */
-const CACHE = 'myeongun-saju-tarot-v1';
+const CACHE = 'myeongun-saju-tarot-v2';
 const CORE = [
   './',
   './index.html',
